@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT: ANYA 2027</title>
+<style>
+:root{--green:#63ff9b;--muted:#91a99b;--gold:#ffd778}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 15%,#10251d 0,#07110d 42%,#030706 100%);color:#eafff1;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;display:grid;place-items:center;padding:22px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#8affb2 4px);mask-image:linear-gradient(transparent,#000,transparent)}
+.panel{width:min(680px,100%);border:1px solid #28583e;background:rgba(3,13,9,.91);box-shadow:0 0 45px #1cff6a18, inset 0 0 35px #1cff6a08;border-radius:16px;padding:clamp(20px,5vw,38px);position:relative}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:1.5px}
+.dot{color:var(--green)}h1{font-size:clamp(25px,6vw,39px);letter-spacing:2px;margin:34px 0 8px;color:var(--green);text-shadow:0 0 18px #63ff9b66}
+.sub{color:#a9c4b3;font-size:13px;line-height:1.7;margin-bottom:28px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#316747,transparent);margin:22px 0}
+.label{font-size:11px;letter-spacing:2px;color:var(--green);margin-bottom:12px}
+h2{font-size:20px;margin:0 0 12px}
+p{line-height:1.7;color:#b9cdbf;font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--green);background:#0d2117;color:var(--green);padding:13px 18px;border-radius:8px;transition:.2s}
+button:hover{background:#173c28;box-shadow:0 0 18px #63ff9b33}
+.primary{background:var(--green);color:#06120b;font-weight:bold}
+input{width:100%;padding:14px;background:#050d09;border:1px solid #37664a;border-radius:8px;color:#fff;font:inherit;margin:12px 0 14px;outline:none}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #63ff9b18}
+.hidden{display:none!important}.status{font-size:12px;color:var(--muted);margin-top:15px;min-height:18px}
+.progress{display:flex;gap:7px;margin:22px 0}.bar{height:5px;flex:1;background:#1b3024;border-radius:8px}.bar.done{background:var(--green);box-shadow:0 0 9px #63ff9b}
+.message{text-align:center;padding:12px 0}.message h2{font-size:clamp(26px,6vw,38px);color:var(--gold);text-shadow:0 0 22px #ffd77855;line-height:1.3}.message p{font-size:15px}.heart{font-size:34px;margin:18px}
+.footer{margin-top:28px;text-align:center;color:#63816e;font-size:10px;letter-spacing:1.4px}
+canvas{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main class="panel">
+ <div class="top"><span><span class="dot">●</span> SECURE TERMINAL</span><span>FILE NO. 2027-ANYA</span></div>
+ <section id="intro">
+  <h1>PROJECT: ANYA 2027</h1>
+  <div class="sub">A PRIVATE NEW YEAR TRANSMISSION<br>RECIPIENT: <span class="dot">АНЯ</span><br>STATUS: ENCRYPTED</div>
+  <div class="rule"></div>
+  <div class="label">SYSTEM MESSAGE</div>
+  <h2>One little mission awaits you.</h2>
+  <p>Someone has left a special New Year message here. Solve three tiny puzzles to unlock it. Ready, Anya?</p>
+  <button class="primary" onclick="start()">INITIALIZE MISSION →</button>
+ </section>
+ <section id="game" class="hidden">
+  <div class="top"><span>IDENTITY VERIFICATION</span><span id="stepCount">PUZZLE 01 / 03</span></div>
+  <div class="progress"><div class="bar" id="b0"></div><div class="bar" id="b1"></div><div class="bar" id="b2"></div></div>
+  <div class="label" id="pLabel">CHALLENGE 01</div>
+  <h2 id="question"></h2><p id="hint"></p>
+  <input id="answer" inputmode="numeric" autocomplete="off" placeholder="Type your answer here..." />
+  <button class="primary" onclick="checkAnswer()">SUBMIT ANSWER ↵</button>
+  <div class="status" id="status"></div>
+ </section>
+ <section id="reveal" class="hidden message">
+  <div class="label">ACCESS GRANTED · MESSAGE DECRYPTED</div>
+  <h2>С Новым 2027 годом, Аня! ✨</h2>
+  <div class="heart" aria-label="heart">💖</div>
+  <p>Дорогая Аня!</p>
+  <p>Желаю тебе счастья, крепкого здоровья, душевного тепла и исполнения самых заветных желаний!</p>
+  <p>Пусть 2027 год принесёт тебе много ярких моментов, искренних улыбок, вдохновения, новых возможностей и приятных сюрпризов.</p>
+  <p>Пусть рядом всегда будут хорошие люди, а каждый новый день дарит хотя бы одну причину улыбнуться.</p>
+  <p>Спасибо за твою доброту и за то, что делаешь мир чуточку светлее. Пусть этот год будет по-настоящему прекрасным!</p>
+  <p style="color:var(--gold)">С теплом и наилучшими пожеланиями,<br><strong>Sayem</strong> ❤️</p>
+  <button onclick="celebrate()">🎆 CELEBRATE AGAIN</button>
+ </section>
+ <div class="footer">END-TO-END GOOD VIBES · HAPPY NEW YEAR 2027</div>
+</main>
+<script>
+const puzzles=[
+ {q:"How many months are there in one year?",hint:"Think January, February... all the way to December.",a:"12",ok:"Correct. The calendar approves. ✓"},
+ {q:"How many days are there in one week?",hint:"Monday to Sunday. You know this one!",a:"7",ok:"Excellent. One step closer. ✓"},
+ {q:"How many letters are in your name, ANYA?",hint:"Count the letters: A - N - Y - A.",a:"4",ok:"Identity confirmed. All puzzles solved! ✓"}
+];
+let step=0;
+function start(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');showPuzzle()}
+function showPuzzle(){let p=puzzles[step];document.getElementById('stepCount').textContent=`PUZZLE 0${step+1} / 03`;document.getElementById('pLabel').textContent=`CHALLENGE 0${step+1}`;document.getElementById('question').textContent=p.q;document.getElementById('hint').textContent="HINT: "+p.hint;document.getElementById('answer').value="";document.getElementById('status').textContent="";document.getElementById('answer').focus()}
+function checkAnswer(){let val=document.getElementById('answer').value.trim();let s=document.getElementById('status');if(val===puzzles[step].a){document.getElementById('b'+step).classList.add('done');s.textContent=puzzles[step].ok;step++;if(step===3){setTimeout(()=>{document.getElementById('game').classList.add('hidden');document.getElementById('reveal').classList.remove('hidden');celebrate()},650)}else{setTimeout(showPuzzle,700)}}else{s.textContent="Not quite! Try again, Anya. 😉";}}
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});
+function celebrate(){
+ const c=document.getElementById('fx'),ctx=c.getContext('2d');
+ c.width=innerWidth;c.height=innerHeight;
+ const particles=[];let frame=0;
+ function burst(x,y,heart=false){
+  const count=heart?46:72;
+  for(let i=0;i<count;i++){
+   let a=Math.PI*2*i/count;
+   let speed=heart?2.1:1.2+Math.random()*3.2;
+   let vx=Math.cos(a)*speed,vy=Math.sin(a)*speed;
+   if(heart){let hx=16*Math.pow(Math.sin(a),3);let hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));vx=hx*.17;vy=hy*.17;}
+   particles.push({x,y,vx,vy,life:75+Math.random()*35,max:110,size:heart?3:2+Math.random()*2,hue:heart?Math.random()*18+335:Math.random()*55+35,heart});
+  }
+ }
+ function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  if(frame%34===0){let x=70+Math.random()*(c.width-140),y=70+Math.random()*(c.height*.55);burst(x,y,Math.random()>.35)}
+  particles.forEach((p,i)=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},100%,70%)`;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+   if(p.life<=0)particles.splice(i,1);
+  });
+  ctx.globalAlpha=1;frame++;
+  if(frame<480)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height);
+ }
+ burst(c.width*.5,c.height*.28,true);burst(c.width*.25,c.height*.4);burst(c.width*.75,c.height*.4);draw();
+}
+</script>
+</body>
+</html>
